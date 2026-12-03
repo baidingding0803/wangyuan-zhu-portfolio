@@ -1,439 +1,573 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>王苑竹｜短视频内容编导作品集</title>
-<style>
-@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/noto-serif-sc-400.woff2') format('woff2');}
-@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/noto-sans-sc-400.woff2') format('woff2');}
-@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/noto-sans-sc-500.woff2') format('woff2');}
-@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/noto-sans-sc-700.woff2') format('woff2');}
+<html data-page-node-id="LTKAxQHFCIvmFoHh9r0xVe" lang="zh-CN"><head data-page-node-id="2HDMnjHFw8TMbr3rhoBqf3">
+<meta data-page-node-id="kbMbiLxgrHPmsdAzoJUVim" charset="utf-8">
+<meta data-page-node-id="WizE8ZyXDiHEv8iEWDSYX4" name="viewport" content="width=device-width,initial-scale=1">
+<title data-page-node-id="SlodcUW3Mq1MSPto6xVvp0" data-pnid-children="ZHKBsisuCngcyLf5anNMMA">王苑竹｜短视频内容编导作品集</title>
+<style data-page-node-id="qLckVGu6pSHuZXKP9QHulN" data-pnid-children="c0G8ro9IZD26rE6ZcsF3HT">
 :root{
-  --paper:#F6F4EC;
-  --sage:#E7EBDB;
-  --border:#D9D6C7;
-  --line-soft:#D8D5C6;
-  --ink:#343B30;
-  --body:#565D50;
-  --muted:#717868;
-  --gray:#8A9080;
-  --red:#B5504A;
-  --green:#3F5138;
-  --work-num:#6E7F5C;
-  --cat:#56614C;
-  --table-line:#C6CBAD;
-  --table-head:#DFE3CD;
-  --table-head-ink:#4A5240;
-  --serif:"Source Han Serif CN","Noto Serif SC","Songti SC",serif;
-  --sans:"Source Han Sans CN","Noto Sans SC","PingFang SC",sans-serif;
+  --ink:#1a2924;--paper:#faf8f1;--sheet:#fffef9;--mint:#dcebd9;--green:#125d48;
+  --bright:#d95a2b;--muted:#65736d;--line:#d7ded5;--serif:"Songti SC","STSong","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC",Arial,sans-serif;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html,body{background:#ECEAE0;}
-body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;}
-#canvas-outer{overflow:hidden;}
-#canvas{width:1440px;transform-origin:top left;background:var(--paper);}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans);overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--bright);color:#fff}
 
-/* ---------- Topbar ---------- */
-.topbar{display:flex;flex-direction:row;gap:12px;padding:20px 120px;border-bottom:1px solid var(--border);align-items:baseline;}
-.topbar .brand{font-family:var(--serif);font-size:16px;color:var(--ink);}
-.topbar .role{font-size:12px;color:var(--gray);}
-.topbar nav{display:flex;gap:28px;}
-.topbar nav a{font-size:12px;color:var(--body);text-decoration:none;}
-.topbar nav a:hover{color:var(--red);}
+/* 阅读进度 */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--bright);width:0;z-index:60;transition:width .1s linear}
 
-/* ---------- Hero ---------- */
-.hero{display:flex;gap:60px;padding:72px 120px 56px;background:var(--paper);}
-.hero-left{flex:1;display:flex;flex-direction:column;gap:20px;}
-.kicker{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--red);}
-.statement{font-family:var(--serif);font-size:64px;line-height:76px;color:var(--ink);font-weight:400;white-space:pre-line;}
-.intro{font-size:15px;line-height:26px;color:var(--body);max-width:520px;}
-.facts-line{display:flex;gap:24px;padding-top:8px;}
-.facts-line span{font-size:12px;color:var(--gray);}
-.hero-right{width:260px;background:var(--line-soft);display:flex;flex-direction:column;}
-.stat{background:var(--paper);padding:18px 20px;display:flex;flex-direction:column;gap:5px;flex:1;justify-content:center;}
-.stat .num{font-family:var(--serif);font-size:28px;color:var(--green);}
-.stat .num.red{color:var(--red);}
-.stat .label{font-size:11px;color:var(--muted);}
+/* 自定义光标 */
+@media(hover:none){.cursor{display:none}}
 
-/* ---------- Section common ---------- */
-section{padding:64px 120px;border-top:1px solid var(--border);}
-section.alt{background:var(--sage);}
-.sec-head{display:flex;gap:32px;align-items:baseline;margin-bottom:40px;}
-.sec-head .no{font-size:13px;font-weight:700;color:var(--red);width:60px;flex:none;}
-.sec-head h2{font-family:var(--serif);font-size:36px;line-height:44px;font-weight:400;color:var(--ink);}
-.sec-head .sub{flex:1;text-align:right;font-size:13px;color:var(--muted);}
+/* 顶部导航 */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:22px;padding:0 max(24px,calc((100vw - 1200px)/2));height:58px;background:rgba(250,248,241,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.nav.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(26,41,36,.05)}
+.nav .brand{font:700 14px var(--sans);letter-spacing:.02em;margin-right:auto}
+.nav a{font-size:12px;color:var(--muted);text-decoration:none;position:relative;padding:4px 0;transition:color .25s}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--bright);transition:width .3s}
+.nav a:hover,.nav a.active{color:var(--ink)}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.nav .idx{font:11px var(--sans);color:var(--bright);margin-right:4px}
 
-/* ---------- Project cards ---------- */
-.card{border:1px solid var(--border);padding:4px 0 0;display:flex;flex-direction:column;gap:20px;}
-.card-divider{border:none;border-top:1px solid var(--border);margin:88px 0;}
-.main-img{width:100%;height:662px;object-fit:cover;display:block;border-radius:4px;}
-.title-row{display:flex;gap:20px;align-items:baseline;}
-.title-row .no{font-size:12px;font-weight:700;color:var(--red);width:40px;flex:none;}
-.title-row h3{font-family:var(--serif);font-size:26px;line-height:34px;font-weight:400;color:var(--ink);flex:1;}
-.title-row .meta{font-size:12px;color:var(--gray);}
-.desc{font-size:14px;line-height:24px;color:var(--body);max-width:860px;}
-.desc a{color:var(--body);text-decoration:underline;}
-.metrics{display:flex;background:var(--border);}
-.metric{flex:1;background:var(--paper);padding:14px 20px;display:flex;flex-direction:column;gap:4px;}
-.metric .n{font-size:24px;font-weight:700;color:var(--green);}
-.metric .n.red{color:var(--red);}
-.metric .l{font-size:11px;color:var(--muted);}
-.footnote{font-size:11px;color:var(--gray);}
+/* 通用 */
+.wrap{max-width:1160px;margin:0 auto;padding:0 34px}
+.kicker{font:700 10px Arial;letter-spacing:.22em;color:var(--bright);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--bright)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0}
+.section{padding:104px 0;border-top:1px solid var(--line)}
+.section-title{font-size:clamp(34px,4.6vw,64px);margin:22px 0 0;letter-spacing:.01em}
+.lead{font-size:16px;color:var(--muted);max-width:640px;margin:20px 0 0}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+.line-mask{display:block;overflow:hidden}
+.line-mask>span{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.in .line-mask>span,.line-mask.in>span{transform:none}
+.line-mask.d1>span{transition-delay:.12s}.line-mask.d2>span{transition-delay:.24s}.line-mask.d3>span{transition-delay:.36s}
 
-/* gallery */
-.gallery{display:flex;gap:16px;}
-.gallery .gcol{flex:1;display:flex;flex-direction:column;gap:8px;}
-.gallery img{width:100%;height:326px;object-fit:cover;display:block;border-radius:4px;}
-.gallery .cap,.media-col .cap{font-size:12px;color:var(--muted);}
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:100px 0 70px;position:relative;background:radial-gradient(circle at 82% 22%,#cfe6c4 0,rgba(207,230,196,0) 30%),linear-gradient(130deg,#fff9df 0%,#faf8f1 55%,#edf4e9 100%)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:end;width:100%}
+.hero h1{font-size:clamp(52px,7.6vw,104px);letter-spacing:.02em;margin:24px 0 26px}
+.hero .intro{font-size:18px;max-width:600px;margin:0}
+.identity{padding:26px 0 4px;border-top:2px solid var(--ink)}
+.identity b{display:block;font:700 11px Arial;letter-spacing:.14em;color:var(--green);margin-bottom:12px}
+.identity p{font-size:15px;margin:0 0 10px}
+.identity span{font-size:12.5px;color:var(--muted);line-height:1.9;display:block}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);letter-spacing:.1em;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{display:block;width:1px;height:34px;background:var(--muted);position:relative;overflow:hidden}
+.scroll-hint i::after{content:"";position:absolute;top:-34px;left:0;width:1px;height:34px;background:var(--bright);animation:scrolldot 2s infinite}
+@keyframes scrolldot{to{transform:translateY(68px)}}
 
-/* P2 media row */
-.media-row{display:flex;gap:16px;align-items:flex-start;}
-.media-col{display:flex;flex-direction:column;gap:8px;}
-.media-col img{display:block;width:100%;object-fit:cover;border-radius:4px;}
-.col-cover{width:214px;flex:none;}
-.col-cover img{height:380px;}
-.col-script{width:396px;flex:none;}
-.col-script img{height:380px;}
-.col-chart{flex:1;}
-.col-chart img{height:380px;}
+/* 能力 */
+.ability-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:0;margin-top:56px;border-top:1px solid var(--ink)}
+.ability{padding:30px 28px 34px;border-right:1px solid var(--line);position:relative;transition:background .35s}
+.ability:first-child{padding-left:0}
+.ability:last-child{border-right:0}
+.ability::before{content:"";position:absolute;top:-1px;left:0;width:0;height:2px;background:var(--bright);transition:width .5s}
+.ability:hover{background:rgba(255,255,255,.55)}
+.ability:hover::before{width:100%}
+.ability .num{font:700 11px Arial;letter-spacing:.12em;color:var(--bright);margin-bottom:22px}
+.ability h3{font-size:30px;margin-bottom:12px}
+.ability p{font-size:14px;color:var(--muted);margin:0;max-width:300px}
 
-/* video cover */
-.video-cover{position:relative;width:214px;height:380px;border-radius:4px;overflow:hidden;cursor:pointer;border:1px solid #D8D5C6;background:#000;}
-.video-cover img{width:100%;height:100%;object-fit:cover;display:block;}
-.video-cover video{width:100%;height:100%;object-fit:contain;display:block;background:#000;}
+/* 项目数据卡 */
+.proof{background:var(--sheet)}
+.proof-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:52px}
+.proof-card{padding:30px 26px;min-height:200px;border:1px solid var(--line);background:var(--paper);position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s}
+.proof-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(26,41,36,.09)}
+.proof-card::after{content:"↗";position:absolute;top:22px;right:24px;font-size:18px;color:var(--bright);opacity:0;transform:translate(-6px,6px);transition:opacity .3s,transform .3s}
+.proof-card:hover::after{opacity:1;transform:none}
+.proof-card.snow{background:#f9e3e9;color:#4d3038;border-color:#ebcbd4}
+.proof-card.elephant{background:#eee9fb;color:#453d64;border-color:#d9d1f0}
+.proof-card.hailaer{background:#def0e7;color:#245848;border-color:#bfe0cf}
+.proof-card .tag{font-size:12px;opacity:.75;line-height:1.5}
+.proof-card b{display:block;font:700 clamp(38px,4vw,58px)/1 Arial;letter-spacing:-.04em;margin:26px 0 12px}
+.proof-card p{font-size:12.5px;opacity:.8;margin:0;line-height:1.7}
+.proof-foot{margin:26px 0 0;font-size:13px;color:var(--muted)}
+.event-case{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.event-case h3{font-size:clamp(28px,3.2vw,44px);margin:14px 0 10px;font-family:var(--serif);font-weight:400;line-height:1.2}
+.event-case .event-deck{font-size:14px;color:var(--muted);max-width:760px;margin:0;line-height:1.9}
+.event-case .gallery{grid-template-columns:1fr 1fr}
+.event-case .shot img{height:230px}
+.event-case .sc-stats{margin-top:26px}
+.event-case .event-meta{margin:18px 0 0;font-size:12.5px;color:var(--muted)}
 
-/* P3 media row */
-.p3-row{display:flex;gap:16px;align-items:stretch;}
-.col-cert{width:381px;flex:none;}
-.col-cert img{height:540px;}
-.col-report{width:219px;flex:none;}
-.col-report img{height:540px;}
-.col-text{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:540px;}
-.award-block{display:flex;flex-direction:column;gap:12px;}
-.award{font-size:15px;line-height:24px;font-weight:700;color:var(--red);white-space:pre-line;}
-.award-project{font-size:12px;line-height:20px;color:var(--gray);}
-.meta-block{display:flex;flex-direction:column;gap:12px;}
-.meta-block .divider{height:1px;background:var(--line-soft);}
-.meta-block .info{font-size:12px;color:var(--muted);}
-.meta-block .p3-desc{font-size:13px;line-height:22px;color:var(--body);}
+/* 案例 */
+.case{background:#e9f3ed}
+.case-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;padding-bottom:34px;border-bottom:1px solid #2d5948}
+.case-head h2{font-size:clamp(40px,5vw,72px);margin-top:20px}
+.case-summary{font-size:16px;margin:0 0 22px;max-width:560px}
+.case-meta{display:flex;flex-wrap:wrap;gap:8px}
+.case-meta span{font-size:11.5px;padding:5px 11px;border:1px solid #b9d7c7;border-radius:20px;color:#3c6b58}
+.case-question{padding:60px 0 50px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.case-question h3{font-size:clamp(28px,3.4vw,46px);color:#1d4a38}
+.case-question p{font-size:15px;color:#4d6b5d;margin:8px 0 0;max-width:520px}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #b9d7c7;background:#fff}
+.route>div{padding:22px 20px;border-right:1px solid #b9d7c7;font-size:13px;line-height:1.7;color:#3c6b58;position:relative;transition:background .3s}
+.route>div:last-child{border-right:0}
+.route>div:hover{background:#f2faf6}
+.route b{display:block;font-size:12px;letter-spacing:.06em;color:#27755a;margin-bottom:8px}
+.route>div::before{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;border-radius:50%;background:#fff;border:1px solid #27755a;transform:translateY(-50%)}
+.route>div:first-child::before{display:none}
 
-/* ---------- Table ---------- */
-.table{display:flex;flex-direction:column;gap:1px;background:var(--table-line);}
-.tr{display:flex;align-items:baseline;background:var(--paper);padding:16px 20px;}
-.tr.head{background:var(--table-head);padding:12px 20px;align-items:baseline;}
-.tr.head span{font-size:12px;font-weight:700;color:var(--table-head-ink);}
-.tr .c-proj{flex:1;font-size:14px;color:var(--ink);}
-.tr .c-type{width:180px;flex:none;font-size:13px;color:var(--body);}
-.tr .c-exp{width:160px;flex:none;text-align:right;font-size:20px;font-weight:700;color:var(--green);}
-.tr .c-int{width:140px;flex:none;text-align:right;font-size:14px;color:var(--ink);}
-.tr.head .c-exp,.tr.head .c-int{font-size:12px;font-weight:700;color:var(--table-head-ink);}
+/* 图片网格 */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.shot{margin:0;cursor:zoom-in;background:#fff;border:1px solid #b9d7c7;padding:10px;transition:transform .35s,box-shadow .35s}
+.shot:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(36,88,72,.12)}
+.shot img{width:100%;height:150px;object-fit:contain;background:#fff}
+.shot figcaption{font-size:12px;line-height:1.6;color:#4d6b5d;padding:10px 2px 2px}
 
-/* ---------- Work rows ---------- */
-.work-row{display:flex;gap:32px;padding:4px;border-bottom:1px solid var(--border);}
-.work-row:last-child{border-bottom:none;}
-.work-row .num{font-size:13px;font-weight:700;color:var(--work-num);width:60px;flex:none;}
-.work-row h3{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);width:220px;flex:none;}
-.work-row .wdesc{flex:1;font-size:14px;line-height:24px;color:var(--body);}
+/* TVC */
+.tvc-block{margin-top:60px;padding-top:44px;border-top:1px solid #b9d7c7}
+.tvc-head{border-left:3px solid var(--bright);padding-left:20px;margin-bottom:26px}
+.tvc-head h3{font-size:clamp(20px,2.4vw,30px);margin-top:12px;max-width:860px;color:#1d4a38;line-height:1.45}
+.tvc-video{width:100%;max-width:960px;aspect-ratio:16/9;background:#12241c;object-fit:contain}
+.sb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.sb-shot{margin:0;cursor:zoom-in;border:1px solid #b9d7c7;background:#fff;padding:8px;transition:transform .35s,box-shadow .35s}
+.sb-shot:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(36,88,72,.12)}
+.sb-shot img{width:100%;height:auto}
 
-/* ---------- Clients ---------- */
-.group{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--border);}
-.group:last-child{border-bottom:none;}
-.group .cat{font-size:12px;font-weight:700;color:var(--cat);width:140px;flex:none;}
-.pills{flex:1;display:flex;flex-wrap:wrap;gap:8px 24px;}
-.pill{font-size:13px;color:var(--ink);}
-.clients-footnote{text-align:right;font-size:12px;color:var(--red);}
+/* 视频案例 */
+.video-cases{background:var(--paper)}
+.vc-lead{font-size:15px;color:var(--muted);max-width:680px;margin:18px 0 0}
+.vc-card{display:grid;grid-template-columns:300px 1fr;gap:34px;padding:26px;margin-top:26px;background:var(--sheet);border:1px solid var(--line);transition:transform .4s,box-shadow .4s,border-color .4s}
+.vc-card:hover{transform:translateY(-4px);box-shadow:0 20px 45px rgba(26,41,36,.08);border-color:#b9d7c7}
+.vc-video{width:100%;aspect-ratio:9/16;max-height:560px;background:#251a16;object-fit:contain}
+.vc-info h3{font-size:clamp(22px,2.6vw,32px);margin:10px 0 12px}
+.vc-meta{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.8}
+.vc-stats{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:18px}
+.vc-stat{padding:0 24px;border-right:1px solid var(--line)}
+.vc-stat:first-child{padding-left:0}
+.vc-stat:last-child{border-right:0}
+.vc-stat b{display:block;font:700 28px/1.1 Arial;color:var(--green);letter-spacing:-.03em}
+.vc-stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:6px}
+.vc-link{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:var(--ink);color:#fff;font-size:13px;text-decoration:none;transition:background .3s,gap .3s}
+.vc-link:hover{background:var(--bright);gap:16px}
+.vc-proof{margin-top:20px;max-width:400px;cursor:zoom-in}
+.vc-proof img{width:100%;border:1px solid var(--line)}
+.vc-proof figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.script-label{font:700 11px Arial;letter-spacing:.12em;color:var(--bright)}
 
-/* ---------- Footer ---------- */
-footer{display:flex;gap:40px;padding:40px 120px 48px;border-top:1px solid var(--border);}
-.footer-left{flex:1;display:flex;flex-direction:column;gap:10px;}
-.footer-left .thanks{font-family:var(--serif);font-size:32px;color:var(--ink);}
-.footer-left .note{font-size:13px;line-height:22px;color:var(--muted);}
-.illus{width:200px;height:142px;object-fit:cover;border-radius:4px;flex:none;}
+/* 我的工作 */
+.role{background:var(--sheet)}
+.role-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px}
+.role-item{padding:26px 0;border-top:1px solid var(--line);position:relative;padding-left:36px;transition:padding-left .35s}
+.role-item:last-child{border-bottom:1px solid var(--line)}
+.role-item:hover{padding-left:48px}
+.role-item::before{content:"→";position:absolute;left:0;top:26px;color:var(--bright);opacity:0;transition:opacity .3s,transform .3s}
+.role-item:hover::before{opacity:1;transform:translateX(4px)}
+.role-item b{font-family:var(--serif);font-size:21px;font-weight:400;display:block;margin-bottom:8px}
+.role-item p{font-size:14px;color:var(--muted);margin:0;max-width:560px}
+
+/* 客户 */
+.clients{padding:80px 0;background:var(--ink);color:var(--paper);overflow:hidden}
+.clients .kicker{color:#f0a878}
+.clients .kicker::before{background:#f0a878}
+.clients h2{font-size:clamp(32px,4vw,56px);margin-top:18px}
+.clients-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.client-list{display:flex;flex-direction:column}
+.client-list span{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:16px;transition:color .3s,padding-left .3s}
+.client-list span:first-child{border-top:1px solid rgba(255,255,255,.14)}
+.client-list span:hover{color:#f0a878;padding-left:14px}
+
+/* 灯箱 */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(26,41,36,.94);display:none;align-items:center;justify-content:center;padding:40px;cursor:zoom-out}
+.modal.open{display:flex}
+.modal img{max-width:100%;max-height:88vh;object-fit:contain}
+.modal button{position:absolute;top:24px;right:32px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+
+/* 编辑栏 */
+.editor-bar{position:fixed;right:18px;bottom:18px;z-index:70;display:none;gap:8px;align-items:center;padding:9px;background:var(--ink);border-radius:9px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.editor-bar.show{display:flex}
+.editor-bar span{font-size:11px;color:var(--mint);margin:0 3px}
+.editor-bar button{border:1px solid #80988e;border-radius:5px;background:transparent;color:#fff;padding:7px 10px;font:12px var(--sans);cursor:pointer;transition:background .25s}
+.editor-bar button:hover{background:rgba(255,255,255,.12)}
+.editor-bar button.primary{background:#f3e1a1;color:#312916;border-color:#f3e1a1}
+.editing [contenteditable="true"]{outline:1px dashed rgba(217,90,43,.5);outline-offset:4px;cursor:text}
+.editing [contenteditable="true"]:focus{background:#fff7bc;outline-style:solid}
+
+
+  /* 脚本案例 · 旺旺中元节 */
+  .script-section{padding:88px 0 24px}
+  .script-lead{max-width:620px;color:var(--muted);font-size:15px;margin:16px 0 0}
+  .script-hero{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;margin:34px 0 40px}
+  .script-hero h3{font:400 clamp(28px,3.8vw,50px)/1.35 var(--serif);margin:0 0 14px}
+  .script-deck{font-size:15px;color:var(--muted);line-height:1.85;max-width:760px;margin:0}
+  .script-layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .sc-media{background:var(--sheet);border:1px solid var(--line);padding:18px}
+  .sc-media small,.sc-note small{font:700 10px Arial;letter-spacing:.2em;color:var(--bright);text-transform:uppercase}
+  .sc-video{width:100%;aspect-ratio:9/16;max-height:520px;background:#1a2924;object-fit:contain;margin-top:12px}
+  .sc-figure{margin:12px 0 0;cursor:zoom-in}
+  .sc-figure img{width:100%;border:1px solid var(--line)}
+  .sc-figure figcaption{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .sc-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 14px;background:var(--ink);color:#fff;font-size:12px;text-decoration:none;transition:background .3s,gap .3s}
+  .sc-link:hover{background:var(--bright);gap:14px}
+  .sc-stats{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:34px 0 0;padding:20px 0}
+  .sc-stat{flex:1;border-right:1px solid var(--line);padding-left:24px}
+  .sc-stat:first-child{padding-left:0}
+  .sc-stat:last-child{border-right:0}
+  .sc-stat b{display:block;font:400 clamp(30px,4vw,52px)/1 var(--serif);color:var(--green)}
+  .sc-stat span{display:block;font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .sc-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+  .sc-note{padding:0 20px;border-left:2px solid var(--mint)}
+  .sc-note b{display:block;font-size:14px;margin:8px 0}
+  .sc-note p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}
+  @media(max-width:900px){.script-layout,.sc-notes{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .hero-grid,.case-head,.case-question,.role-grid,.clients-grid{grid-template-columns:1fr;gap:32px}
+  .ability-grid,.proof-cards,.route,.gallery,.sb-grid{grid-template-columns:1fr}
+  .ability{padding-left:0;border-right:0;border-bottom:1px solid var(--line)}
+  .route>div{border-right:0;border-bottom:1px solid #b9d7c7}
+  .route>div::before{display:none}
+  .vc-card{grid-template-columns:1fr}
+  .vc-video{max-width:360px}
+  .vc-stat{padding:0 14px}
+  .section{padding:70px 0}
+  .wrap{padding:0 22px}
+  .nav{gap:12px;padding:0 16px}
+  .nav .brand{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .line-mask>span{transform:none!important}
+}
 </style>
 </head>
-<body>
-<div id="canvas-outer">
-<div id="canvas">
+<body data-page-node-id="bLHx65D3BslAZypDxLN0D2">
+<div data-page-node-id="qCS0hnaprSxZvi03j2KTyq" class="progress" id="progress"></div>
 
-  <!-- Topbar -->
-  <header class="topbar">
-    <span class="brand">王苑竹</span>
-    <span class="role">短视频内容编导</span>
-    <nav>
-      <a href="#s01">01 项目</a>
-      <a href="#s02">02 数据</a>
-      <a href="#s03">03 工作</a>
-      <a href="#s04">04 品牌</a>
-    </nav>
+<nav data-page-node-id="nf2GBEtSACsvMA7XBzCsMy" class="nav" id="nav">
+  <div data-page-node-id="pGcLx74sGdbxlhzUT8e6uG" class="brand">王苑竹 · 作品集</div>
+  <a data-page-node-id="WHmzNtY4Gc8B5EeVFfu9lE" href="#top"><span data-page-node-id="mRCEK7IznFwepTEWAnFbIC" class="idx">00</span>首页</a>
+  <a data-page-node-id="MYweV4G9JY2VGVSx1Ho372" href="#what"><span data-page-node-id="1Ar1qAwrvHFM35TmzNtQ9f" class="idx">01</span>能力</a>
+  <a data-page-node-id="pSikhgfG9n1bhjLjBfqXE8" href="#script"><span data-page-node-id="eoDCksokezHDCSOiOfwuxe" class="idx">02</span>脚本</a>
+  <a data-page-node-id="hV9uo8WRaCr1EMS0Hq3bkt" href="#proof"><span data-page-node-id="lVKO7IqJ76gqXgI8qWziVJ" class="idx">03</span>成绩</a>
+  <a data-page-node-id="Ua3SowF7uBtD0AfdJJTFcE" href="#case"><span data-page-node-id="czcMlSS1j12tknsGO6iZxJ" class="idx">04</span>主案例</a>
+  <a data-page-node-id="jLxY0BEScfk6IF72VQ0M0x" href="#video-cases"><span data-page-node-id="RUx3A5DZZRYsKby3ydmKhB" class="idx">05</span>视频案例</a>
+  <a data-page-node-id="lgzmD0xtrIyS9rXMlJQ7YR" href="#role"><span data-page-node-id="tWz9ouIYbSaxW9vxlGCmTm" class="idx">06</span>我的工作</a>
+</nav>
+
+<main data-page-node-id="Q7Fx3iMlcHENMpgvDCrzOD" id="page">
+
+  <header data-page-node-id="m8epkggcP1lbPGz7CRPFR1" class="hero" id="top">
+    <div data-page-node-id="4KySuk4y4gcRfPcg3Z53Iv" class="wrap hero-grid">
+      <div data-page-node-id="cKq67oR63z9xM2EvmQpeAA">
+        <div data-page-node-id="HCZcysVfcp3qIWFiknG7N2" class="kicker reveal">SHORT-FORM CONTENT DIRECTOR</div>
+        <h1 data-page-node-id="lcomxDHdECK8nvK1huvVC5" class="reveal">
+          <span data-page-node-id="NYXqqo6maXq9fQrEJIFFSL" class="line-mask"><span data-page-node-id="vq6HgJrXJkSu3Mjq3fXsML">把品牌需求</span></span>
+          <span data-page-node-id="x3c7pz9ONLBnisb6C6kAw7" class="line-mask d1"><span data-page-node-id="IudXFlE1G9MEP07d5n0wW8">写成用户愿意</span></span>
+          <span data-page-node-id="RH9S1OeqkMn1QCiTHhrRD9" class="line-mask d2"><span data-page-node-id="VbAFljtv2DxDmE6isafLGW">参与的内容</span></span>
+        </h1>
+        <p data-page-node-id="GnAmIZiHcJVGjFvHAXYDpS" class="intro reveal d3">王苑竹｜短视频内容编导。以达人内容为抓手，连接客户需求、平台情绪与实际传播结果。</p>
+      </div>
+      <aside data-page-node-id="qB25YLOQJGHRHYGZbs3ELL" class="identity reveal d2">
+        <b data-page-node-id="PHWWlQRK7kycBcrONwZ8UY">2024.12 — 2026.08</b>
+        <p data-page-node-id="QINEFGehOAhtda8Cc7atNw">北京头条易科技文化有限公司<br data-page-node-id="C4avulzOuni22tiUI0QpiO">短视频内容编导</p>
+        <span data-page-node-id="r1BFYGw32zoeOGBErPW8dB">内容营销规划 · 达人内容把控 · 客户沟通 · 多项目并线执行</span>
+      </aside>
+    </div>
+    <div data-page-node-id="6En4GwvuCOr7u39OOxNVdk" class="scroll-hint"><span data-page-node-id="86SGH2DLaaGMseu62uNNQL">SCROLL</span><i data-page-node-id="9btdi0A4JaFXnAOlbMMxYS"></i></div>
   </header>
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-left">
-      <div class="kicker">SHORT-FORM CONTENT DIRECTOR</div>
-      <h1 class="statement">把品牌需求，
-写成用户愿意看的内容。</h1>
-      <p class="intro">两年快消品牌达人内容经验，主要服务雪花啤酒、大象、格力等客户。</p>
-      <div class="facts-line">
-        <span>2024.12 — 2026.08</span>
-        <span>北京头条易</span>
-        <span>内容营销 / 达人内容</span>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div class="stat"><span class="num">9765w</span><span class="label">海拉尔项目总曝光</span></div>
-      <div class="stat"><span class="num red">37w</span><span class="label">单条视频最高点赞</span></div>
-      <div class="stat"><span class="num red">1 项</span><span class="label">广告风云榜年度案例奖</span></div>
-    </div>
-  </div>
-
-  <!-- 01 Projects -->
-  <section id="s01">
-    <div class="sec-head">
-      <span class="no">01</span>
-      <h2>精选项目</h2>
-      <span class="sub">3 个代表项目，从内容到结果。</span>
-    </div>
-
-    <!-- P1 -->
-    <div class="card">
-      <div class="title-row">
-        <span class="no">P1</span>
-        <h3>海拉尔啤酒｜把未读消息留在城里</h3>
-        <span class="meta">啤酒 / 文旅 · 2026.07—08</span>
-      </div>
-      <img loading="lazy" decoding="async" class="main-img" src="assets/images/6_38.webp" alt="海拉尔啤酒传播数据总览">
-      <p class="desc">草原旅游旺季，内容从「想从城市暂时离开」的情绪切入：达人把产品放进真实旅行路线，打卡内容进入本地文旅讨论，再把关注导向店铺与直播。</p>
-      <div class="metrics">
-        <div class="metric"><span class="n">9765w</span><span class="l">项目总曝光</span></div>
-        <div class="metric"><span class="n">254.33w</span><span class="l">项目总互动</span></div>
-        <div class="metric"><span class="n">9.96w</span><span class="l">进店人数</span></div>
-        <div class="metric"><span class="n">¥10.5w</span><span class="l">店铺成交 GMV</span></div>
-        <div class="metric"><span class="n">6.9w</span><span class="l">短视频引流直播</span></div>
-      </div>
-      <div class="gallery">
-        <div class="gcol">
-          <img loading="lazy" decoding="async" src="assets/images/6_62.webp" alt="特别乌啦啦热点情况">
-          <span class="cap">特别乌啦啦单条内容，进入 3 个平台热点。</span>
-        </div>
-        <div class="gcol">
-          <img loading="lazy" decoding="async" src="assets/images/6_65.webp" alt="特别乌啦啦集团数据">
-          <span class="cap">内容、官方互动与直播承接形成连续动作。</span>
-        </div>
-      </div>
-    </div>
-
-    <hr class="card-divider">
-    <!-- P2 -->
-    <div class="card">
-      <div class="title-row">
-        <span class="no">P2</span>
-        <h3>旺旺中元节｜祭祖桌上的「旺运」担当</h3>
-        <span class="meta">节庆营销 · 脚本由本人输出</span>
-      </div>
-      <div class="media-row">
-        <div class="media-col col-cover">
-          <div class="video-cover" id="videoCover" title="点击播放">
-            <img loading="lazy" decoding="async" src="assets/images/6_70.webp" alt="旺旺中元节成片封面，点击播放">
-          </div>
-          <span class="cap">成片视频｜点击播放</span>
-        </div>
-        <div class="media-col col-script">
-          <img loading="lazy" decoding="async" src="assets/images/6_73.webp" alt="脚本修改记录">
-          <span class="cap">脚本修改记录｜删改逐条标注</span>
-        </div>
-        <div class="media-col col-chart">
-          <img loading="lazy" decoding="async" src="assets/images/6_76.webp" alt="星图后台数据图">
-          <span class="cap">星图后台｜近 15 条视频点赞表现</span>
-        </div>
-      </div>
-      <p class="desc">达人「抓马刘铁柱」的中元节内容，从段落结构、口播台词到梗的落点逐条修改，成片按修改稿执行。视频：<a href="https://v.douyin.com/6iA3UDGZz3M" target="_blank" rel="noopener">v.douyin.com/6iA3UDGZz3M</a></p>
-      <div class="metrics">
-        <div class="metric"><span class="n red">37w</span><span class="l">本条点赞量</span></div>
-        <div class="metric"><span class="n">3w</span><span class="l">账号近 15 条均值</span></div>
-        <div class="metric"><span class="n">2068</span><span class="l">同期区间最低值</span></div>
-      </div>
-      <p class="footnote">＊ 数据来自星图后台2025.07—09</p>
-    </div>
-
-    <hr class="card-divider">
-    <!-- P3 -->
-    <div class="card">
-      <div class="title-row">
-        <span class="no">P3</span>
-        <h3>格力电器｜火焰山生存大挑战</h3>
-        <span class="meta">事件营销 · 快手直播 · 2025</span>
-      </div>
-      <div class="p3-row">
-        <div class="media-col col-cert">
-          <img loading="lazy" decoding="async" src="assets/images/6_97.webp" alt="获奖证书">
-          <span class="cap">获奖证书</span>
-        </div>
-        <div class="media-col col-report">
-          <img loading="lazy" decoding="async" src="assets/images/6_100.webp" alt="直播战报">
-          <span class="cap">直播战报</span>
-        </div>
-        <div class="col-text">
-          <div class="award-block">
-            <p class="award">第十届中国广告风云榜
-2024—2025 年度最佳事件营销案例 · 场景大奖</p>
-            <p class="award-project">获奖作品：「明知山有火，偏向火山行」格力 48 小时火焰山生存挑战</p>
-          </div>
-          <div class="meta-block">
-            <div class="divider"></div>
-            <span class="info">播出时间｜2025.07.30 17:30—20:20</span>
-            <span class="info">播出平台｜快手直播</span>
-            <p class="p3-desc">事件营销直播项目，2025 年 7 月 30 日 17:30—20:20 在快手开播。</p>
-          </div>
-        </div>
-      </div>
-      <div class="metrics">
-        <div class="metric"><span class="n">5000w+</span><span class="l">直播观看</span></div>
-        <div class="metric"><span class="n">8.7w</span><span class="l">互动总数</span></div>
-        <div class="metric"><span class="n">1.2w</span><span class="l">在线人数峰值</span></div>
-        <div class="metric"><span class="n">7000+</span><span class="l">7 天涨粉</span></div>
+  <section data-page-node-id="DGQBET0yXLrBScTbjCBHjc" class="section" id="what">
+    <div data-page-node-id="q3itXnw9ifjujRyVWaSQ5P" class="wrap">
+      <div data-page-node-id="4wRaynyotvrXGNg1445Ppx" class="kicker reveal">01 / WHAT I DO</div>
+      <h2 data-page-node-id="HtZCjgoEHV04MRaO4CCzKj" class="section-title reveal">把一件事，从“要做内容”推进到“内容真的发生”<br data-page-node-id="JukYqrPl1MjC0rE1zTHxko"></h2>
+      <div data-page-node-id="0N2OV5UPAXykcH5atUPIpS" class="ability-grid">
+        <article data-page-node-id="FKXOvW98DpP6HH1DjVlUsN" class="ability reveal"><div data-page-node-id="eqXuFCZBhQw84vmgBJjChA" class="num">01 / 读需求</div><h3 data-page-node-id="6yDGW42C8jn7UnWG1BFknE">内容规划</h3><p data-page-node-id="XuPh5wDCEO2S3kFB4GLkA9">根据客户目标、品类和节点，拆解可执行的内容营销方向与达人沟通重点。</p></article>
+        <article data-page-node-id="HRmxgbtdKtXIseG0agH2vF" class="ability reveal d1"><div data-page-node-id="6ToOFNB4rxDkDoRE0i4xDU" class="num">02 / 做内容</div><h3 data-page-node-id="smIQJhr9G9JOTeM4XADfTp">达人共创</h3><p data-page-node-id="4bKxBHalFArNaUYLtHXMTF">对齐内容方向、脚本逻辑与修改建议，让产品进入达人原生的体验和表达。</p></article>
+        <article data-page-node-id="14We28XtO4P0HkjvB6uH0p" class="ability reveal d2"><div data-page-node-id="gxqh8qG6QPnZbn5bq1QBTJ" class="num">03 / 看结果</div><h3 data-page-node-id="NgLWWuiuvj91Fg8PDQI0mc">热点承接</h3><p data-page-node-id="sZzHrhfn53RE9V16ECiGiI">结合平台热点和内容表现，为后续选题、内容迭代及转化承接提供依据。</p></article>
       </div>
     </div>
   </section>
 
-  <!-- 02 Data -->
-  <section id="s02" class="alt">
-    <div class="sec-head">
-      <span class="no">02</span>
-      <h2>项目数据</h2>
-      <span class="sub">本人参与项目的阶段数据，来自项目结案。</span>
-    </div>
-    <div class="table">
-      <div class="tr head">
-        <span class="c-proj">项目</span>
-        <span class="c-type">类型</span>
-        <span class="c-exp">总曝光</span>
-        <span class="c-int">总互动</span>
+  
+  <section data-page-node-id="NB1gE3JoBEyvs1pyHg5Po0" class="section script-section" id="script">
+    <div data-page-node-id="l696qqP5EoF9Bq1Lm0Im3Y" class="wrap">
+      <div data-page-node-id="jfMqxTBRrO2z32dWIsujZn" class="kicker reveal">02 / SCRIPT &amp; WRITING</div>
+      <h2 data-page-node-id="2BEqawZYJ8LsRrCRp8EJ28" class="section-title reveal">选题-大纲-脚本-成片<br data-page-node-id="7FndLFJsR8RWpn99y6rrnC"></h2>
+      
+      <div data-page-node-id="FggF5NdRonBALGLetaHlCx" class="script-hero reveal">
+        <div data-page-node-id="bwEokGDwRNgvgXRvXHxm7D" class="script-label">案例 01｜旺旺中元节</div>
+        <h3 data-page-node-id="OurZVpNaPdepBGotsBFK5T" style="font-size:36px">把“别出门”的故事，写成“我想你了”</h3>
+        <p data-page-node-id="cjAQzXGN8FGraKVrlZpfKr" class="script-deck">从中元节常见的恐怖叙事出发，改写为祭祖时对亲人的思念；删去和主线无关的习俗罗列，把“旺旺”放进供桌与祝福里，不单独解释产品卖点。</p>
       </div>
-      <div class="tr">
-        <span class="c-proj">雪花啤酒 CNY</span>
-        <span class="c-type">节庆营销</span>
-        <span class="c-exp">3300w+</span>
-        <span class="c-int">103w+</span>
+      <div data-page-node-id="UKLfNk0FHVR3YDrzMEJxw2" class="script-layout reveal">
+        <div data-page-node-id="6NXcrzG5c7GjiybRsTU1Kg" class="sc-media">
+          <small data-page-node-id="a8xKC1EVMsNuNsZ5vFeyFA">01 / 成片</small>
+          <video data-page-node-id="E4rkfmx3FTL8F2WH4kHMWN" class="sc-video" controls="" preload="none" playsinline="" poster="assets/wangwang-zhongyuan-poster.jpg" aria-label="旺旺中元节脚本成片"><source data-page-node-id="ZmOp3A7Db7Y0IyjbhWYPsB" src="assets/wangwang-zhongyuan-script.mp4" type="video/mp4">当前浏览器不支持视频播放，请点击下方抖音链接查看。</video>
+          <a data-page-node-id="D1EscGDt36yzGFQSe7TYnW" class="sc-link" href="https://v.douyin.com/6iA3UDGZz3M/" target="_blank" rel="noopener">抖音查看原视频 <span data-page-node-id="gJzM3DZjDgmAbTgjCf9LLn">↗</span></a>
+        </div>
+        <div data-page-node-id="JRtLnUdCA99dCKQlWxg5Nk" class="sc-media">
+          <small data-page-node-id="aVr6EMTAhjga6De18HI61T">02 / 改稿</small>
+          <figure data-page-node-id="ZSY9DxmdtglhnTInhcftPu" class="sc-figure" onclick="openShot(this.querySelector('img').src)"><img data-page-node-id="nYjjTiGnUweuXqY6qY292P" src="assets/wangwang-script-revision.png" alt="旺旺中元节脚本修改记录"><figcaption data-page-node-id="WSuBlNJr5wxhjlIK48ZL5G">修改重点：从“恐怖感”回到“思念”；删减信息堆砌，保留能推动情绪和产品出现的段落。</figcaption></figure>
+          <figure data-page-node-id="P3eKZ6ulnCdGnfo0HaoXBM" class="sc-figure" onclick="openShot(this.querySelector('img').src)"><img data-page-node-id="1FU4ppoyu9QMDspwXBPJ8l" src="assets/wangwang-like-benchmark.png" alt="旺旺中元节视频点赞数据对比"><figcaption data-page-node-id="Rr4hv1GtmAilsZaMVls1WA">后台数据：单条获 37 万点赞，超过该达人上单均值 12.3 倍。</figcaption></figure>
+        </div>
       </div>
-      <div class="tr">
-        <span class="c-proj">大象避孕套（曝光达 KPI 610%）</span>
-        <span class="c-type">达人传播</span>
-        <span class="c-exp">1540.9w</span>
-        <span class="c-int">50.4w</span>
+      <div data-page-node-id="WdF19EGZ6doiK4Nnna2bTf" class="sc-stats reveal">
+        <div data-page-node-id="U8QBjUmIWNiGciDRszka7n" class="sc-stat"><b data-page-node-id="sKB90182k1WwY5Ges8ONxw" class="counter">37w</b><span data-page-node-id="09IXkLuc6CJfD6ZQws1rnV">单条点赞</span></div>
+        <div data-page-node-id="CB8BofBZUtgtsdVZKEh93Z" class="sc-stat"><b data-page-node-id="E3LihbdR5fYSdhW2kPmATY" class="counter">12.3×</b><span data-page-node-id="5zcMOVFaGpsPF1fHUDdpdv">超过该达人上单均值<br data-page-node-id="UYFHaTgGHFjz6KDjKqHQiC">12.3 倍</span></div>
       </div>
-      <div class="tr">
-        <span class="c-proj">海拉尔啤酒（2026年5月-8月）</span>
-        <span class="c-type">夏季营销</span>
-        <span class="c-exp">9765w</span>
-        <span class="c-int">254.33w</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 Work -->
-  <section id="s03">
-    <div class="sec-head">
-      <span class="no">03</span>
-      <h2>工作内容</h2>
-      <span class="sub">工作中主要做的三件事。</span>
-    </div>
-    <div class="work-row">
-      <span class="num">01</span>
-      <h3>内容规划</h3>
-      <p class="wdesc">根据客户目标、品类和节点，拆解内容方向，确定达人和平台的沟通重点。</p>
-    </div>
-    <div class="work-row">
-      <span class="num">02</span>
-      <h3>达人共创</h3>
-      <p class="wdesc">对接达人，传达脚本逻辑和修改意见，平衡内容表达和品牌诉求。</p>
-    </div>
-    <div class="work-row">
-      <span class="num">03</span>
-      <h3>复盘承接</h3>
-      <p class="wdesc">结合内容表现和平台热点，整理下一阶段的选题和承接建议。</p>
-    </div>
-  </section>
-
-  <!-- 04 Clients -->
-  <section id="s04">
-    <div class="sec-head">
-      <span class="no">04</span>
-      <h2>合作品牌</h2>
-      <span class="sub"></span>
-    </div>
-    <div class="group">
-      <span class="cat">酒饮</span>
-      <div class="pills">
-        <span class="pill">华润雪花啤酒｜老雪、海拉尔</span>
-        <span class="pill">西夏｜XIXIA X5啤酒、西夏枸杞特酿啤酒</span>
-      </div>
-    </div>
-    <div class="group">
-      <span class="cat">个护 / 大健康</span>
-      <div class="pills">
-        <span class="pill">大象避孕套</span>
-        <span class="pill">羽感避孕套</span>
-        <span class="pill">水滴筹</span>
-      </div>
-    </div>
-    <div class="group">
-      <span class="cat">科技 / 3C</span>
-      <div class="pills">
-        <span class="pill">XREAL</span>
-        <span class="pill">大疆OA6</span>
-        <span class="pill">格力电器</span>
-      </div>
-    </div>
-    <div class="group">
-      <span class="cat">母婴 / 电商 / 家居</span>
-      <div class="pills">
-        <span class="pill">圣元优博剖蓓舒</span>
-        <span class="pill">天猫时装周</span>
-        <span class="pill">金牌橱柜</span>
+      <div data-page-node-id="LKVDpR34wFyljcoBR01X6O" class="sc-notes reveal">
+        <div data-page-node-id="bjRq4lqk7HHOHezmJZcu9V" class="sc-note"><small data-page-node-id="eyQzOSH3VuhYMsQqvTYvdb">怎么起笔</small><b data-page-node-id="Raujqk8JYcHkDRlcC7DMXZ">先制造熟悉感</b><p data-page-node-id="DrXpV6rTjFzpL18rGAHkKG">用“中元节是不是只能写恐怖”起笔，再给出相反的情绪方向。</p></div>
+        <div data-page-node-id="mWDSC68l7KMNE9DV4Apaz0" class="sc-note"><small data-page-node-id="xg5UU3RsLnouNYqcpHUfTQ">怎么转向</small><b data-page-node-id="PXJUtVyulUG14tg6Eeewhg">从场景进入想念</b><p data-page-node-id="1LkbD5gUAeVYBpKtc6Pu5Q">让镜头从祭祀场景进入对亲人的想念，避免只罗列习俗或做知识说明。</p></div>
+        <div data-page-node-id="NQiqto2wdOHxqzQ9IdFNJk" class="sc-note"><small data-page-node-id="Dla2rNg6rfeBX3uDHTMaUI">产品怎么出现</small><b data-page-node-id="4wxowAB5Q60N017ZE0YxwA">放进祝福里</b><p data-page-node-id="b5j0GvrPArpvx3THUA6AXu">把旺旺放在供桌和祝福里，成为“把好日子寄过去”的一句话落点。</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-left">
-      <p class="thanks">谢谢观看</p>
+<section data-page-node-id="yJkLCKHIyNrOaYsKIbRET2" class="section proof" id="proof">
+    <div data-page-node-id="cPcD2H9sjRpKYlmg6EI6Rn" class="wrap">
+      <div data-page-node-id="uNpZ1AWVgTnZtaUevTqsEk" class="kicker reveal">03 / OTHER PROJECTS</div>
+      <h2 data-page-node-id="EVNbMqRfLcl6zAlxKZZJVK" class="section-title reveal" style="white-space:pre-wrap">不同项目
+用不同内容解法<br data-page-node-id="Ig7yksMklMVIbnQxfvBaYG"></h2>
+      <div data-page-node-id="NGkKBjTNCXhhFE69zbBYhp" class="proof-cards">
+        <article data-page-node-id="gSTNWLrdBCh39GGIHvX4rz" class="proof-card snow reveal"><div data-page-node-id="8RyXoClelENiiFcQW7pPH6" class="tag">雪花啤酒 CNY｜连续服务 2 年</div><b data-page-node-id="6kXnb6hay2Kgez5tMcc0hP" class="counter">3300w+</b><p data-page-node-id="ozUQ9DhS7ktXXq4TdUxDdO">2026 CNY 项目总曝光<br data-page-node-id="226XvnTAcgcrIm0cDpPdZH">103w+ 项目总互动</p></article>
+        <article data-page-node-id="EHPtS7YF38SVS1tanSFEma" class="proof-card elephant reveal d1"><div data-page-node-id="1dvKqNPnLMpryqcCX8w7Ol" class="tag">大象避孕套｜达人传播项目</div><b data-page-node-id="4HDJY7r3zow9dPgJl2jVJx" class="counter">1540.9w</b><p data-page-node-id="fMpqybG1wFXdTBj1GqbsZ6">项目总曝光（达 KPI 610%）<br data-page-node-id="a2dOlLWtPC9B4S33Uo7ron">50.4w 项目总互动</p></article>
+        <article data-page-node-id="d9BWlOqBsyNUnjBMorBkAa" class="proof-card hailaer reveal d2"><div data-page-node-id="BcjmYLfQvWyfRT0lg3vvpD" class="tag">海拉尔啤酒｜2026年7—8月项目数据</div><b data-page-node-id="B193a1suAVtlpdJZtPGJa8" class="counter">9765w</b><p data-page-node-id="J2rsJ25fMQDclxxAnuuGbi">项目总曝光<br data-page-node-id="WK1Mfahvg2LAoXQBtNWUGY">254.33w 项目总互动</p></article>
+      </div>
+      <div class="event-case reveal">
+        <div class="kicker">EVENT CASE / 格力电器</div>
+        <h3>火焰山生存大挑战</h3>
+        <p class="event-deck">把一场 48 小时极端环境直播做成有话题、有画面、有结果的事件营销：以「明知山有火，偏向火山行」为传播钩子，在快手直播中完成产品场景化露出与集中转化。项目获第十届中国广告风云榜 2024—2025 年度最佳事件营销案例·全场大奖。</p>
+        <div class="gallery">
+          <figure class="shot reveal" onclick="openShot(this.querySelector('img').src)"><img src="assets/gree-award.webp" alt="格力火焰山生存大挑战获奖证书"><figcaption>获奖证书｜第十届中国广告风云榜 · 全场大奖</figcaption></figure>
+          <figure class="shot reveal d1" onclick="openShot(this.querySelector('img').src)"><img src="assets/gree-live-report.webp" alt="格力火焰山生存挑战直播战报"><figcaption>直播战报｜观看、互动、在线峰值与 7 天涨粉数据</figcaption></figure>
+        </div>
+        <div class="sc-stats reveal">
+          <div class="sc-stat"><b class="counter">5000w+</b><span>直播观看</span></div>
+          <div class="sc-stat"><b class="counter">8.7w</b><span>互动总数</span></div>
+          <div class="sc-stat"><b class="counter">1.2w</b><span>在线人数峰值</span></div>
+          <div class="sc-stat"><b class="counter">7000+</b><span>7 天涨粉</span></div>
+        </div>
+        <p class="event-meta">播出时间｜2025.07.30 17:30—20:20 · 播出平台｜快手直播 · 获奖作品｜「明知山有火，偏向火山行」格力 48 小时火焰山生存挑战</p>
+      </div>
+      <p data-page-node-id="TtyFQI18WpCqlCd63pPrre" class="proof-foot reveal">以下海拉尔案例单独展开，查看内容如何从情绪切口进入热点、扩散和转化。</p>
     </div>
-    <img loading="lazy" decoding="async" class="illus" src="assets/images/6_201.webp" alt="插画">
-  </footer>
+  </section>
 
-</div>
+  <section data-page-node-id="pgoOxcbZzKrauzueOvabli" class="case" id="case">
+    <div data-page-node-id="MTFXBIKQMMbeerUModiswA" class="wrap">
+      <div data-page-node-id="lDMzEeH4rmOr9zg4Z9U3aT" class="case-head">
+        <div data-page-node-id="M4bhkVFG9o4hne9HQqw4yf" class="reveal"><div data-page-node-id="mG6gG5eWiYPufgoZjnayaG" class="kicker">CASE 04 / 海拉尔啤酒</div><h2 data-page-node-id="Wntkc99Q1tw2xJlMoAP6If">把未读消息<br data-page-node-id="pwujrRH7yLAen95QI2LJCv">留在城里</h2></div>
+        <div data-page-node-id="spnsWcjTNFvlfbjZyz8Sso" class="reveal d1"><p data-page-node-id="hE2clGMhhZ9TcnBd3AD7rQ" class="case-summary">以“草原出逃”进入都市用户的旅行与职场情绪：从达人打卡引起讨论，到热点扩散，再把关注带向店铺和直播间。</p><div data-page-node-id="bC0e1Z1zP3LEqHZom47I5Q" class="case-meta"><span data-page-node-id="5OVGy6vrhc9Ol8MPTuweWS">一口到草原·草原出逃计划</span><span data-page-node-id="LhLu76Fy4Py12PJ2EMDPTU">2026.05.01—08.30</span><span data-page-node-id="6NXoyAF3zsmrHsKs1kxD9A">啤酒 / 文旅场景</span></div></div>
+      </div>
+      <div data-page-node-id="L4tLA9oGu6WIW2v4xzEpRA" class="case-question">
+        <h3 data-page-node-id="vlVzClIxJaUDfSYKE2UFBP" class="reveal">不为奔赴草原，<br data-page-node-id="VDe1SooCG6ioLfaQ2Nwy5Z">只为寻一个想出逃的理由</h3>
+        <p data-page-node-id="2vCSO2OSyaDsjTd9qHIVFX" class="reveal d1">在草原旅游旺季里，内容从城市压力切入，把草原、蒙餐、音乐和日落转化为用户愿意转发、愿意跟拍、也愿意出发的具体场景。</p>
+      </div>
+      <div data-page-node-id="mwVRZeRjrdwajlEjqYYsap" class="route reveal">
+        <div data-page-node-id="BRKQ6mXod8TSfEyKVEFoEq"><b data-page-node-id="ZCiNwvpEyuR0jY62qtbvEa">01 首发体验</b>让达人把产品放进真实旅行路线</div>
+        <div data-page-node-id="4mIdFPJyWD1WBZg4ufoAxL"><b data-page-node-id="t3lHt4FS0lG1wI8AQo8nl2">02 热点承接</b>围绕打卡内容进入地方文旅讨论</div>
+        <div data-page-node-id="khO1ZRzyGjQWLrXbGM2H1s"><b data-page-node-id="ydip2DGb6rDwsrbrx9bUUJ">03 内容扩散</b>主理人、路线达人、营销号接力</div>
+        <div data-page-node-id="RhPFlT0m06LOx8J2eQl90k"><b data-page-node-id="5namWEMMdT67g8gkJSmjIM">04 行动转化</b>同步承接进店与短视频直播引流</div>
+      </div>
+      <div data-page-node-id="c36LUsgcZWKzehIgPWQGqG" class="gallery">
+        <figure data-page-node-id="wt3nrDnwtPDKauxwCbFDWs" class="shot reveal" onclick="openShot(this.querySelector('img').src)"><div data-page-node-id="owEirfrc6Z6liBAf3WAMb1"><img data-page-node-id="ug75q3ULVH6n5u9qmXmAqG" src="assets/hotspots.png" alt="海拉尔热点情况"></div><figcaption data-page-node-id="P6MKw9T0GD3Spt7RAxiUZz">3 个热点话题，把品牌带入呼伦贝尔打卡讨论。</figcaption></figure>
+        <figure data-page-node-id="m8ZuUcINWUiKvQ2zp0HyXT" class="shot reveal d1" onclick="openShot(this.querySelector('img').src)"><div data-page-node-id="FBgGz3rh6cqi3mfP7JJBOX"><img data-page-node-id="o81fRsVwsnp0bB5TpFOX03" src="assets/wulalala-hotspots.png" alt="特别乌啦啦带动热点"></div><figcaption data-page-node-id="2kjQQ95UJwkhg6pcNBbumY">特别乌啦啦单条内容，撬动 3 个平台热点。</figcaption></figure>
+        <figure data-page-node-id="LodkNq4GILnXR0y6xVjbIP" class="shot reveal d2" onclick="openShot(this.querySelector('img').src)"><div data-page-node-id="8KBIuWcTeeQnyHKenq7CiS"><img data-page-node-id="YpqzZPHH3AX2ww5dTsbugB" src="assets/wulalala-conversion.png" alt="内容带动转化"></div><figcaption data-page-node-id="Q1E17xShFR7eXZPJWHzygV">内容、官方互动、UGC 与直播承接形成连续动作。</figcaption></figure>
+      </div>
+      <div data-page-node-id="uSWfM40IyTYbEGk6FlSTsk" class="tvc-block">
+        <div data-page-node-id="cyxLFlvkjrVd4py88BVZzt" class="tvc-head reveal"><div data-page-node-id="VsGIjWP2QpB25Goq1qbD3g" class="kicker">BRAND TVC</div><h3 data-page-node-id="6fXihOdyyhnh00CfbqfEC0">品牌 TVC 与开拍前的分镜脚本：前半部分聚焦呼伦贝尔的天地人，产品在最后一幕登场，以「开瓶海拉尔，一口到草原」收口。</h3></div>
+        <video data-page-node-id="tyrkvR7a63UyS1vC5JPL0b" poster="assets/hailaer-tvc-poster.jpg" class="tvc-video reveal" controls="" preload="none" playsinline="" aria-label="海拉尔啤酒品牌TVC《四季牧歌》"><source data-page-node-id="sYaULZ6WLmqBg7VzeUjRSL" src="assets/hailaer-tvc.mp4" type="video/mp4">当前浏览器不支持视频播放。</video>
+        <div data-page-node-id="3PCFkpKWl3uNWrPoxvHcGz" class="sb-grid">
+          <figure data-page-node-id="rGd7jyK3Ib0Apj19Xz08GB" class="sb-shot reveal" onclick="openShot(this.querySelector('img').src)"><img data-page-node-id="8krR5mxoxuAey7uFFrbNyU" src="assets/hailaer-storyboard-1.png" alt="海拉尔TVC分镜脚本 第1页"></figure>
+          <figure data-page-node-id="yDgGQ8FIquFswzoDQ34TGs" class="sb-shot reveal d1" onclick="openShot(this.querySelector('img').src)"><img data-page-node-id="7bTDCh0hhvzIH8bkVC6sl9" src="assets/hailaer-storyboard-2.png" alt="海拉尔TVC分镜脚本 第2页"></figure>
+          <figure data-page-node-id="vpHoawq4LZtMyllNwosW40" class="sb-shot reveal d2" onclick="openShot(this.querySelector('img').src)"><img data-page-node-id="Pjp5mPBiiLOE4GfGIRDhCg" src="assets/hailaer-storyboard-3.png" alt="海拉尔TVC分镜脚本 第3页"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page-node-id="PvSO02D2MybVJgAYEt8LKs" class="section video-cases" id="video-cases">
+    <div data-page-node-id="0hcsAHQmiAzaeT94kFtQm6" class="wrap">
+      <div data-page-node-id="CUetZFNSe6ua1b54cXYoPE" class="kicker reveal">05 / BRAND VIDEO CASE</div>
+      <h2 data-page-node-id="5hhN8FCpUSz1rtb5Cqixyg" class="section-title reveal">合作项目中的达人视频案例</h2>
+      <p data-page-node-id="Effo9w2V1DydXQXHSJV7pe" class="vc-lead reveal">点击视频直接播放，点击链接跳转抖音原片</p>
+
+      <article data-page-node-id="GOgt89AxvpVWEoJDBH4fRW" class="vc-card reveal">
+        <video data-page-node-id="e6ScVv9z5XP7Flu7lvEzru" poster="assets/yugan-maoche-poster.jpg" class="vc-video" controls="" preload="none" playsinline="" aria-label="羽感项目 达人猫澈视频"><source data-page-node-id="g7nXJHI9iBaNUB4aNL82Jo" src="assets/yugan-maoche.mp4" type="video/mp4">当前浏览器不支持视频播放，请点击下方抖音链接查看。</video>
+        <div data-page-node-id="4fikfOzeU1RV5LWGLLR3cV" class="vc-info">
+          <div data-page-node-id="mB48CYlpqTKPnnfFhIw250" class="script-label">案例 01｜羽感·爱的小屋</div>
+          <h3 data-page-node-id="ODgMtNsh3jrCVRXMb16Dpz">有老婆的礼物和亲亲，当然就不累啦</h3>
+          <p data-page-node-id="vxFOuSoQoI7J7kyitZSLth" class="vc-meta">达人 @猫澈（备婚ing～） · 抖音号 MaoCheer9 · 发布 2026.05.14 · #情侣日常 #恋爱日常 #爱的小屋</p>
+          <div data-page-node-id="ZRUk5QJ9xE0N5fWPFHnNe5" class="vc-stats"><div data-page-node-id="LXcyrDJi2h5pzGeDnjFQwv" class="vc-stat"><b data-page-node-id="gynA7IOPrEMeNJwOI7358d" class="counter">22.1w</b><span data-page-node-id="2e2fmFvtSmSo0p7GXPTtW1">视频点赞（最新）</span></div><div data-page-node-id="kjP4EIfrokbw50NtttGlR4" class="vc-stat"><b data-page-node-id="8ZhAZThbKVnzPXqkKccvx0" class="counter">868.5w</b><span data-page-node-id="JvDsN0Jqk9afTRvMDcDZE9">视频播放</span></div><div data-page-node-id="rktUcApEH9Kc86SmF1ZUiD" class="vc-stat"><b data-page-node-id="5yGTlxkP18KS9yCxafrwTH">6,142</b><span data-page-node-id="W3JYxWmbdM6iGYiIP8sdmA">视频评论</span></div><div data-page-node-id="DH42Oigk9SVpDmGb4Hqz34" class="vc-stat"><b data-page-node-id="gohNLzdTHGz31P9mrEQmfY" class="counter">173.2w</b><span data-page-node-id="Gtv51vfVnpCtGDB5EOXlVZ">达人粉丝</span></div></div>
+          <a data-page-node-id="y2fg0sWundzl8jwFHjz8ga" class="vc-link magnetic" href="https://v.douyin.com/LoHExUJornM/" target="_blank" rel="noopener">抖音查看原视频 <span data-page-node-id="jgQTdgeo7gBGhERhBddAzE">↗</span></a>
+          <figure data-page-node-id="QrDZzSB0WbUuvvbPzZSwsF" class="vc-proof" onclick="openShot(this.querySelector('img').src)"><img data-page-node-id="sYe9PteDWuojkKpceZDCi7" src="assets/yugan-maoche-data.jpg" alt="猫澈视频数据截图"><figcaption data-page-node-id="cc64uBzf9sFZoAi9y0Rr0e">平台数据截图（点赞数已更新至 22.1w）</figcaption></figure>
+        </div>
+      </article>
+
+      <article data-page-node-id="TI2eZlLGHLme0HF4HNcNS6" class="vc-card reveal">
+        <video data-page-node-id="WrD9WaTJwflEgsojbRelCd" poster="assets/shengyuan-xiaotiantou-poster.jpg" class="vc-video" controls="" preload="none" playsinline="" aria-label="圣元优博剖蓓舒 达人小甜豆视频"><source data-page-node-id="fkOoW8mXYp2vOi6li5Knkg" src="assets/shengyuan-xiaotiantou.mp4" type="video/mp4">当前浏览器不支持视频播放，请点击下方抖音链接查看。</video>
+        <div data-page-node-id="GFec30VstEjxI3pbNIuoHE" class="vc-info">
+          <div data-page-node-id="WIgpvmvGDjO86w2R3WDNKK" class="script-label">案例 02｜圣元优博剖蓓舒</div>
+          <h3 data-page-node-id="yPUCAoBtxhaCnkisxvx3Ak">3岁的小大人，已经把自己的早晨安排得明明白白</h3>
+          <p data-page-node-id="SpxALbdRwZ2NaG2UtAqKYa" class="vc-meta">达人 @小甜豆~ · 母婴亲子 · #自己的事情自己做 #宝宝日常vlog #剖腹产奶粉 #优博剖蓓舒</p>
+          <div data-page-node-id="v85vha15UlpskmNY4UN5I9" class="vc-stats"><div data-page-node-id="KHsHfPAGUGi4YxEVOUblF2" class="vc-stat"><b data-page-node-id="JgXr4NRo48hbRfqzdrYTvu" class="counter">644.3w</b><span data-page-node-id="TwwoSBry14AWciC6VOcPsT">视频播放（近15条最高）</span></div><div data-page-node-id="fLqYiKUF64l8QFuppF3AvL" class="vc-stat"><b data-page-node-id="oJ89pDoCkdLRmjLAVdlSsD" class="counter">105.4w</b><span data-page-node-id="OwUgqSEYNGM7jFsJCNuoyb">近15条播放均值</span></div><div data-page-node-id="AxVNPXdWw4cTGjG36nWKjd" class="vc-stat"><b data-page-node-id="FU6wTw4XuSSLKjGrkJrv5w" class="counter">34.6w</b><span data-page-node-id="KZ6n5uHPZ5qGyNzP5tAflF">达人粉丝</span></div></div>
+          <a data-page-node-id="FxhEtSLFLJMm1zKgeCHhHS" class="vc-link magnetic" href="https://v.douyin.com/52fw7KtA6zg/" target="_blank" rel="noopener">抖音查看原视频 <span data-page-node-id="f0TMcWJAZB11fS2USAYd4J">↗</span></a>
+          <figure data-page-node-id="JiUb9y6OJJujZb8PRiEhwW" class="vc-proof" onclick="openShot(this.querySelector('img').src)"><img data-page-node-id="haKciT3Vv1GrPDhI4SJpyq" src="assets/shengyuan-data.png" alt="小甜豆视频播放量数据截图"><figcaption data-page-node-id="W7VqE5T3iCFvrkzLKBeAuU">平台数据截图（播放量 644.3w，为近 15 条最高）</figcaption></figure>
+        </div>
+      </article><article data-page-node-id="zGREedRikzDI49Q0cVynCJ" class="vc-card reveal">
+        <video data-page-node-id="F9fC22XSuXOrr212Cs7SBo" poster="assets/snow-cny-wangqiye-poster.jpg" class="vc-video" controls="" preload="none" playsinline="" aria-label="雪花2026CNY 达人王七叶视频"><source data-page-node-id="WPXf6ZqjxuZx82WF0y9G33" src="assets/snow-cny-wangqiye.mp4" type="video/mp4">当前浏览器不支持视频播放，请点击下方抖音链接查看。</video>
+        <div data-page-node-id="xEg0KJJA3OWkj107tXVZlE" class="vc-info">
+          <div data-page-node-id="FA3c8tj7eqBKQVaOU7OHKT" class="script-label">案例 03｜雪花啤酒 2026 CNY</div>
+          <h3 data-page-node-id="1bMzbeXHRFxwbOEiEK48Ac">你要享福，还是被我降服？</h3>
+          <p data-page-node-id="6hbSFJOwRdBAdFnLEV72Cp" class="vc-meta">达人 @王七叶 · 抖音号 5423295804 · #有雪花才是年</p>
+          <div class="vc-stats"><div class="vc-stat"><b>991w</b><span>视频曝光</span></div><div class="vc-stat"><b>58.2w</b><span>视频点赞</span></div><div class="vc-stat"><b>2,943</b><span>视频评论</span></div><div class="vc-stat"><b>1.1w</b><span>视频分享</span></div><div class="vc-stat"><b>1453.7w</b><span>达人粉丝</span></div></div>
+          <a data-page-node-id="b7SNlq2HE9uld9MAUPeBPq" class="vc-link magnetic" href="https://v.douyin.com/Z3R8E2Pung0/" target="_blank" rel="noopener">抖音查看原视频 <span data-page-node-id="fDYQpnajpaH8bUOel9DxRS">↗</span></a>
+          
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section data-page-node-id="Lnlfs2rYZXl9JqxGwpRuYN" class="section role" id="role">
+    <div data-page-node-id="DuRZlXpPlRKrDlMIkUpojv" class="wrap role-grid">
+      <div data-page-node-id="iTwgiA3lMEgrJ1BCRtuDJE" class="reveal"><div data-page-node-id="COMGg3y2HIX4fITsMjZDfE" class="kicker">06 / MY ROLE</div><h2 data-page-node-id="xHTNNeEx1CYGrN3FgFFH09" class="section-title">我在项目里<br data-page-node-id="zvayFr4uEnCLDIhZ51n8NP">具体做什么。</h2></div>
+      <div data-page-node-id="emmk20vDu1vdnWlbFpB6T0" class="role-list">
+        <div data-page-node-id="5GJ3R4lV7DOULvWw28UmRD" class="role-item reveal"><b data-page-node-id="nU5FWtLUivmZ8xQrPMygR1">从客户需求到可执行内容方向</b><p data-page-node-id="Z8PrnMwY5BmntIO2CEUHnU">参与项目沟通，根据客户需求规划内容营销方向，并整理达人内容的核心表达和落地要求。</p></div>
+        <div data-page-node-id="8136bkrPvOadxz2mNBYvNj" class="role-item reveal d1"><b data-page-node-id="y3gsVb7LCxmJgfqm5pQxqB">把控达人内容逻辑</b><p data-page-node-id="0thoqw4AUDG3XMl45Ns6r1">对接达人内容，解释内容方向、脚本逻辑和修改建议，推进内容在创作表达与品牌诉求之间达成一致。</p></div>
+        <div data-page-node-id="gm5QHcBE707QfSYVG4PONL" class="role-item reveal d2"><b data-page-node-id="dyPNddGDldQ4dslpOnBw6B">用热点与数据服务后续内容</b><p data-page-node-id="O1EPLssTn3RctSilerOPhz">结合抖音热点、内容反馈和过往经验，沉淀可用于下一阶段选题、达人沟通和内容承接的判断。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page-node-id="MdOb6sNRaoR5mxBnQqu4gH" class="clients">
+    <div data-page-node-id="iinCpnOE13SJIOGl1ofL2M" class="wrap clients-grid">
+      <div data-page-node-id="YFgmDFj0zzc5b29zze3O0V" class="reveal"><div data-page-node-id="fdFy6lCmMADHqCRDaCcYy0" class="kicker">07 / CLIENT EXPERIENCE</div><h2 data-page-node-id="CA68Rc42RWC8CpHoLbhDFs">长期服务<br data-page-node-id="3eFQeNN3AtvM7wtxwCxBvb">不同行业的品牌。</h2></div>
+      <div data-page-node-id="pxanTMK4kkOmRqOHuXrZu3" class="client-list reveal d1"><span data-page-node-id="7QCXDNMH0ZQAxTSbzqXT5H">华润雪花啤酒｜老雪啤酒</span><span data-page-node-id="EtNYi5a60pYmqsZXVdTwNL">华润雪花啤酒｜海拉尔啤酒</span><span data-page-node-id="RJy7tQ7QA4E5ib1dK2OEpI">圣元集团｜优博剖蓓舒奶粉</span><span data-page-node-id="FARD7yRqyNVx2A7fJrDbpP">连续服务雪花啤酒 CNY 2 年</span><span data-page-node-id="hkM9tEnBHopvtVz6ZRWY9R">旺旺｜旺仔牛奶/旺旺雪饼</span><span data-page-node-id="C8e4nj0BHBGO9FSo9yxArX">天猫｜时装周</span><span data-page-node-id="bYkOnZjrmMWWtD3HhBCTAM">饿了么｜蜂鸟众包</span><span data-page-node-id="Sge8uaDVYOIwsuBVes6sme">水滴筹</span><span data-page-node-id="DHUStwfXjcLvIR3RBCA3YO">999｜小儿氨酚黄那敏颗粒</span><span data-page-node-id="R2tp0O0OWPS8yitozDF2eZ">1688</span><span>格力电器｜火焰山生存大挑战</span></div>
+    </div>
+  </section>
+
+</main>
+
+<div data-page-node-id="wDmx6kx2fd4TVHmYIgPijh" class="modal" id="modal" onclick="closeShot()"><button data-page-node-id="eT92cEDmloTXhFbmasnW9m" aria-label="关闭">×</button><img data-page-node-id="HFTKAk5HKdY1p8DFjoxg0j" id="modalImg" alt="项目图片放大预览"></div>
+
+<div data-page-node-id="BTvo0ourq3lLpB2gkW7MRQ" class="editor-bar" id="editorBar">
+  <span data-page-node-id="jWXt4pgyMlASF4b1Xp0RLm">编辑模式</span>
+  <button data-page-node-id="MNbumcgjQtcySm4X9dMuqG" id="textEditBtn" onclick="toggleTextEdit()">编辑文本</button>
+  <button data-page-node-id="1NjtoCEfSc3GqIE7jNH956" onclick="downloadPage()">下载修改版</button>
+  <button data-page-node-id="E7KVHVqe5sWn2NorNoeUSj" onclick="clearEdits()">恢复初始</button>
+  <button data-page-node-id="ol9YHhTtTutNDDJyQZu5dr" class="primary" onclick="downloadPage()">完成并下载</button>
 </div>
 
-<script>
-// 等比缩放：保持 1440px 设计稿画布
-(function(){
-  var DESIGN_W = 1440;
-  var canvas = document.getElementById('canvas');
-  var outer = document.getElementById('canvas-outer');
-  function rescale(){
-    var w = document.documentElement.clientWidth;
-    var s = w / DESIGN_W;
-    canvas.style.transform = 'scale(' + s + ')';
-    outer.style.height = (canvas.offsetHeight * s) + 'px';
+<script data-page-node-id="F3aGMnOjluHSYJga6LgQIq" data-pnid-children="a0d2AEopjNMs54qP4MU6zE">
+const KEY='wangyuan-zhu-editorial-v7',page=document.getElementById('page');
+const saved=localStorage.getItem(KEY);
+const NEW_BRANDS=['旺旺｜旺仔牛奶/旺旺雪饼','天猫｜时装周','饿了么｜蜂鸟众包','水滴筹','999｜小儿氨酚黄那敏颗粒','1688'];
+if(saved){
+  page.innerHTML=saved;
+  const cl=page.querySelector('.client-list');
+  if(cl){const have=[...cl.children].map(x=>x.textContent.trim());
+    NEW_BRANDS.forEach(b=>{if(!have.includes(b)){const sp=document.createElement('span');sp.textContent=b;cl.appendChild(sp)}});
   }
-  window.addEventListener('resize', rescale);
-  window.addEventListener('load', rescale);
-  rescale();
-})();
+}
+page.addEventListener('input',()=>{
+  const clone=page.cloneNode(true);
+  clone.querySelectorAll('.reveal,.in').forEach(e=>e.classList.remove('in'));
+  localStorage.setItem(KEY,clone.innerHTML);
+});
+function clearEdits(){localStorage.removeItem(KEY);location.reload()}
+function downloadPage(){
+  const copy=document.documentElement.cloneNode(true);
+  const body=copy.querySelector('#page');
+  body.innerHTML=page.innerHTML;
+  body.querySelectorAll('.in').forEach(e=>e.classList.remove('in'));
+  const blob=new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='王苑竹-短视频内容编导作品集.html';a.click();URL.revokeObjectURL(a.href);
+}
+function openShot(src){document.getElementById('modalImg').src=src;document.getElementById('modal').classList.add('open')}
+function closeShot(){document.getElementById('modal').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeShot()});
 
-// 中元节视频：点击封面直接播放
-(function(){
-  var cover = document.getElementById('videoCover');
-  var played = false;
-  cover.addEventListener('click', function(){
-    if (played) return;
-    played = true;
-    cover.innerHTML = '<video controls autoplay playsinline preload="metadata" src="assets/video/wangwang-zhongyuanjie.mp4"></video>';
+let textEditing=false;
+function setTextEditing(active){
+  textEditing=active;
+  document.body.classList.toggle('editing',active);
+  page.querySelectorAll('[contenteditable]').forEach(el=>el.contentEditable=active?'true':'false');
+  document.getElementById('textEditBtn').textContent=active?'完成文本编辑':'编辑文本';
+}
+function toggleTextEdit(){setTextEditing(!textEditing)}
+
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting)return;
+    en.target.classList.add('in');
+    if(en.target.classList.contains('counter'))animateCount(en.target);
+    io.unobserve(en.target);
   });
-})();
+},{threshold:.16,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.counter').forEach(el=>io.observe(el));
+setTimeout(()=>{document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in'))},1800);
+
+function animateCount(el){
+  if(reduce||el.dataset.done||!el.classList.contains('counter'))return;
+  el.dataset.done='1';
+  const text=el.textContent.trim();
+  const m=text.match(/^([^\d]*)([\d,]+(?:\.\d+)?)([^\d]*)$/);
+  if(!m)return;
+  const target=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length;
+  const t0=performance.now(),dur=1200;
+  function tick(now){
+    const p=Math.min((now-t0)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    const v=(target*e).toFixed(dec);
+    el.textContent=m[1]+(dec?Number(v).toFixed(dec):Math.round(Number(v)).toLocaleString('en-US'))+m[3];
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const nav=document.getElementById('nav'),progress=document.getElementById('progress');
+const links=[...nav.querySelectorAll('a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(h>0?y/h*100:0)+'%';
+    nav.classList.toggle('scrolled',y>20);
+    let cur=sections[0];
+    sections.forEach(s=>{if(s.getBoundingClientRect().top<=140)cur=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur.id));
+    ticking=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+document.querySelectorAll('.magnetic').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)*.12,y=(e.clientY-r.top-r.height/2)*.2;
+    el.style.transform=`translate(${x}px,${y}px)`;
+  });
+  el.addEventListener('mouseleave',()=>el.style.transform='');
+});
+
+const localEditor=location.protocol==='file:'||new URLSearchParams(location.search).get('edit')==='1';
+if(localEditor)document.getElementById('editorBar').classList.add('show');
+setTextEditing(false);
+
+// 资源自检：若存档内容导致图片失效，自动清除存档并重载一次（带防循环）
+setTimeout(function(){
+  try{
+    var imgs=document.querySelectorAll('img[src^="assets/"]'),bad=0;
+    for(var i=0;i<imgs.length;i++){if(imgs[i].complete&&imgs[i].naturalWidth===0)bad++}
+    if(bad>0&&localStorage.getItem(KEY)&&!sessionStorage.getItem('pf_autofix')){
+      sessionStorage.setItem('pf_autofix','1');
+      localStorage.removeItem(KEY);location.reload();
+    }
+  }catch(e){}
+},2200);
 </script>
-</body>
-</html>
+
+
+</body></html>
