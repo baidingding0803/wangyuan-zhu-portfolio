@@ -561,7 +561,7 @@ setTimeout(function(){
   try{
     var imgs=document.querySelectorAll('img[src^="assets/"]'),bad=0;
     for(var i=0;i<imgs.length;i++){if(imgs[i].complete&&imgs[i].naturalWidth===0)bad++}
-    if(bad loading="lazy" decoding="async">0&&localStorage.getItem(KEY)&&!sessionStorage.getItem('pf_autofix')){
+    if(bad>0&&localStorage.getItem(KEY)&&!sessionStorage.getItem('pf_autofix')){
       sessionStorage.setItem('pf_autofix','1');
       localStorage.removeItem(KEY);location.reload();
     }
